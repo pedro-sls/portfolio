@@ -1,0 +1,91 @@
+.project[data-project="meusaldo"] {
+  --accent: var(--sun);
+  --button-fill: var(--sun);
+  --button-ink: var(--ink);
+  background: var(--sea);
+  color: var(--foam);
+}
+
+/* O Data Atlas mantém a identidade de papel que tem no próprio site. */
+.project[data-project="data-atlas"] {
+  --accent: #a3301a;
+  --button-fill: var(--accent);
+  --ink: #1b2230;
+  background: #f1ebdd;
+  color: var(--ink);
+}
+
+.project[data-project="sira"] {
+  --accent: var(--sun);
+  --button-fill: var(--sun);
+  --button-ink: var(--ink);
+  --button-edge: var(--sun);
+  background: var(--ink);
+  color: var(--foam);
+}
+
+.name {
+  color: var(--accent, var(--cliff-deep));
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.question {
+  max-width: 18ch;
+  margin-top: 0.4rem;
+  font-size: clamp(2.4rem, 5.6vw, 5.25rem);
+}
+
+.body {
+  display: grid;
+  gap: 2.5rem clamp(2.5rem, 5vw, 5rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+
+.demoColumn {
+  min-width: 0;
+}
+
+.facts {
+  margin: 1.5rem 0 2rem;
+}
+
+.facts dt {
+  margin-top: 1rem;
+  color: var(--accent);
+  font-size: 1.2rem; /* o amarelo sobre o mar só tem contraste em texto grande */
+  font-weight: 700;
+}
+
+.note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.brief {
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.briefGrid {
+  display: grid;
+  gap: 1.5rem clamp(2.5rem, 5vw, 5rem);
+}
+
+.briefTitle {
+  max-width: 24ch;
+  margin-top: 0.4rem;
+  font-size: clamp(1.8rem, 3.2vw, 2.9rem);
+}
+
+@media (min-width: 960px) {
+  .body {
+    grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+
+  .briefGrid {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+}

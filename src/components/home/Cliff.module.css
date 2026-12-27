@@ -1,0 +1,87 @@
+.cliff {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(52%, 46rem);
+  overflow: visible;
+}
+
+.face {
+  fill: var(--cliff-face);
+}
+
+.gullies {
+  fill: var(--cliff-gully);
+}
+
+.layer {
+  fill: var(--cliff-layer);
+}
+
+.scrub,
+.fronds {
+  fill: var(--scrub);
+}
+
+.sand {
+  fill: var(--sand);
+}
+
+.tower {
+  fill: var(--foam);
+}
+
+.fin {
+  fill: var(--ink-deep);
+}
+
+.lantern {
+  fill: var(--sun);
+}
+
+.trunk {
+  fill: none;
+  stroke: var(--scrub);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.fronds {
+  animation: sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+.beam {
+  fill: var(--sun);
+  opacity: var(--beam, 0);
+  transform-origin: 180px 50px;
+  animation: sweep 7s ease-in-out infinite alternate;
+}
+
+.beam path {
+  opacity: 0.5;
+}
+
+/* O facho oscila e afina; a ponta nunca entra na cena. */
+@keyframes sweep {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg) scaleY(0.4);
+  }
+}
+
+@container (max-width: 819px) {
+  .cliff {
+    width: 76%;
+  }
+}

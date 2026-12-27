@@ -1,0 +1,151 @@
+.hero {
+  --scrub: #00505a;
+  --cliff-face: var(--cliff);
+  --cliff-gully: var(--cliff-deep);
+  --cliff-layer: #e8773a;
+  --sea-now: var(--sea);
+  --swell: #006670;
+  --swell-deep: var(--sea-deep);
+  --wire: var(--ink);
+  --on-sky: var(--ink);
+  --cloud: var(--foam);
+  position: relative;
+  min-height: max(100svh, 50rem);
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+  color: var(--on-sky);
+}
+
+.hero[data-moment="dawn"] {
+  --sea-now: #14828a;
+  --swell: #0d747d;
+  --cloud: #fff0dc;
+}
+
+.hero[data-moment="dusk"] {
+  --scrub: #1f2a4a;
+  --sand: #e8a075;
+  --cliff-face: #a8362c;
+  --cliff-gully: #7c251d;
+  --cliff-layer: #d0603a;
+  --sea-now: #3d2b63;
+  --swell: #352456;
+  --swell-deep: #2a1c47;
+  --wire: var(--foam);
+  --on-sky: var(--foam);
+  --cloud: #d9566a;
+  --beam: 0.22;
+}
+
+.hero[data-moment="night"] {
+  --scrub: #062c3a;
+  --sand: #6d6a78;
+  --cliff-face: #6e2430;
+  --cliff-gully: #521a27;
+  --cliff-layer: #8a3430;
+  --sea-now: var(--ink);
+  --swell: #0d2142;
+  --swell-deep: var(--ink-deep);
+  --wire: var(--foam);
+  --on-sky: var(--foam);
+  --cloud: #2c4488;
+  --stars: 1;
+  --beam: 0.28;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  width: min(46%, 48rem);
+  padding: clamp(2.5rem, 7vh, 5rem) 0 0 var(--gutter);
+}
+
+.text {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* A área de texto não pode bloquear os blocos que passam por baixo. */
+.intro .copy {
+  pointer-events: none;
+}
+
+.copy :is(h1, button) {
+  pointer-events: auto;
+}
+
+/* Só no celular o fluxo fica sobre o mar, abaixo da cena. */
+.depth {
+  display: none;
+}
+
+@container (max-width: 819px) {
+  .intro {
+    position: relative;
+    padding-bottom: 17rem;
+  }
+
+  .copy {
+    width: auto;
+    padding: 2.5rem var(--gutter) 0;
+  }
+
+  /* Em linha, a dica mudaria de lugar quando o rótulo do botão muda. */
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flow {
+    position: relative;
+    background: var(--sea-now);
+  }
+
+  .depth {
+    display: block;
+  }
+
+  /* Camadas chapadas; as cristas passam entre as fileiras de blocos. */
+  .swell,
+  .deep {
+    position: absolute;
+    inset: 28% 0 0;
+    background: var(--wave-fill);
+  }
+
+  .swell {
+    --wave-fill: var(--swell);
+    --wave-period: 21s;
+    --wave-direction: reverse;
+  }
+
+  .deep {
+    top: 71%;
+    --wave-fill: var(--swell-deep);
+    --wave-period: 15s;
+  }
+
+  .depth .crest {
+    bottom: 100%;
+    height: 1rem;
+    margin-bottom: -1px;
+  }
+}
+
+/* Arrastar um bloco não pode selecionar o texto por onde o ponteiro passa. */
+.hero:has([data-status]:active) {
+  user-select: none;
+}

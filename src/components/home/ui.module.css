@@ -1,0 +1,63 @@
+/* Medidas e controles comuns às seções. */
+.section {
+  position: relative;
+  padding: var(--section-y) var(--gutter);
+  isolation: isolate;
+}
+
+/* O conteúdo fica acima do fio. */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  font-size: clamp(2.2rem, 5vw, 4.25rem);
+}
+
+.button,
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.3rem;
+  border: 2px solid var(--button-edge, var(--ink));
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button {
+  background: var(--button-fill, var(--cliff));
+  color: var(--button-ink, var(--foam));
+}
+
+.button:hover:not(:disabled, [aria-disabled="true"]),
+.ghostButton:hover {
+  background: var(--ink);
+  color: var(--foam);
+}
+
+.button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}

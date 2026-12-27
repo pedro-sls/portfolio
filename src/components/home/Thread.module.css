@@ -1,0 +1,65 @@
+.track {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow-x: clip;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 calc(100% - var(--tip, 100%)) 0);
+}
+
+/* A travessia acontece no respiro do topo, sem cruzar texto. */
+.joint {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--section-y);
+  overflow: visible;
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 4;
+}
+
+.joint path {
+  vector-effect: non-scaling-stroke;
+}
+
+.rail {
+  position: absolute;
+  top: var(--section-y);
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--thread);
+}
+
+.packet {
+  position: absolute;
+  top: var(--tip);
+  left: var(--tip-x);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  background: var(--sun);
+  opacity: 0;
+  rotate: 45deg;
+}
+
+.track[data-drawing="true"] .packet {
+  opacity: 1;
+}
+
+@media (max-width: 639px) {
+  .packet {
+    width: 11px;
+    height: 11px;
+    margin: -5.5px 0 0 -5.5px;
+    border-width: 2px;
+  }
+}

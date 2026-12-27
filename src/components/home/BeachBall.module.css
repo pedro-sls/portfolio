@@ -1,0 +1,42 @@
+/* O campo vai da areia até o céu; só a bola recebe toques. */
+.court {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 30rem;
+  pointer-events: none;
+}
+
+.score {
+  position: absolute;
+  bottom: 1.75rem;
+  left: var(--gutter);
+  max-width: 44%;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ball {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 58%;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.ball svg {
+  display: block;
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ball circle {
+  fill: var(--foam);
+}

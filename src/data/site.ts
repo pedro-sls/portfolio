@@ -1,8 +1,6 @@
 import { profile } from "@/data/profile";
 
 export const siteConfig = {
-  repositoryUrl: "https://github.com/pedro-sls/portfolio",
-  openGraphImage: "/opengraph-image",
   keywords: [
     "Pedro Sales",
     "Software Engineering",
@@ -10,29 +8,26 @@ export const siteConfig = {
     "Web Development",
     "Automation",
     "Integrations",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    "Next.js",
+    "React",
     "Python",
     "Flask",
-    "React",
-    "Next.js",
     "PostgreSQL",
-    "AWS",
     "n8n",
-    "Make",
   ],
   metadata: {
     en: {
       title: "Pedro Sales | Software Engineering Portfolio",
       description:
         "Software Engineering portfolio by Pedro Sales, focused on web development, automation, integrations, and maintainable software foundations.",
-      openGraphAlt:
-        "Pedro Sales software engineering portfolio social preview.",
     },
     pt: {
-      title: "Pedro Sales | Portfolio de Engenharia de Software",
+      title: "Pedro Sales | Portfólio de Engenharia de Software",
       description:
-        "Portfolio de Engenharia de Software de Pedro Sales, com foco em desenvolvimento web, automacoes, integracoes e bases de software bem estruturadas.",
-      openGraphAlt:
-        "Preview social do portfolio de Engenharia de Software de Pedro Sales.",
+        "Portfólio de Engenharia de Software de Pedro Sales, com foco em desenvolvimento web, automações, integrações e bases de software bem estruturadas.",
     },
   },
 } as const;

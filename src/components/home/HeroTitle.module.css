@@ -1,0 +1,26 @@
+.title {
+  font-size: clamp(2.9rem, 5.4vw, 5.5rem);
+}
+
+/* Repouso igual a restWidth e restWeight em use-letter-wave.ts. */
+[data-page] .title {
+  font-variation-settings: "wdth" 96, "wght" 760;
+  line-height: 1.02;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.letters {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+}

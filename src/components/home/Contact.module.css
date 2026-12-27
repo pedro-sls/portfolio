@@ -1,0 +1,29 @@
+.contact {
+  --button-fill: var(--sun);
+  --button-ink: var(--ink);
+  --button-edge: var(--sun);
+  padding-bottom: calc(var(--section-y) + 2.5rem);
+  background: var(--ink);
+  color: var(--foam);
+}
+
+.heading {
+  max-width: 16ch;
+}
+
+.text {
+  margin: 1.25rem 0 1.75rem;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+}
+
+.push {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+.waves {
+  bottom: 0;
+  z-index: 2;
+  --wave-fill: var(--sea);
+}

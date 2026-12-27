@@ -1,0 +1,104 @@
+.tools {
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2rem 0 2.25rem;
+}
+
+.filter span {
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+
+.filter button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter button:hover {
+  background: var(--sea-tint);
+}
+
+.filter button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--foam);
+}
+
+.area {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0;
+  border-top: 3px solid var(--ink);
+}
+
+.area dt {
+  color: var(--sea-deep);
+  font-weight: 700;
+}
+
+.area dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.area dd span {
+  padding: 0 0.35rem;
+  border-radius: 0.4rem;
+}
+
+.area [data-lit="true"] {
+  background: var(--sun);
+}
+
+.area [data-lit="false"] {
+  color: #56688a;
+  font-weight: 500;
+}
+
+.area .learning {
+  padding-inline: 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.tools[data-seen="true"] .area dd span {
+  animation: swell 600ms ease-in-out calc(var(--order) * 55ms) both;
+}
+
+/* Outro nome de animação faz a onda recomeçar a cada destaque. */
+.tools[data-seen="true"] .area dd span[data-lit="true"] {
+  animation-name: swell-lit;
+}
+
+@keyframes swell {
+  45% {
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes swell-lit {
+  45% {
+    transform: translateY(-0.7rem) rotate(-3deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .area {
+    grid-template-columns: 12rem 1fr;
+    align-items: baseline;
+  }
+}

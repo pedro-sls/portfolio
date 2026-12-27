@@ -1,0 +1,207 @@
+.canvas {
+  position: absolute;
+  inset: 0 0 3rem;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.wire {
+  stroke: var(--wire);
+  stroke-width: 3;
+  opacity: 0.7;
+}
+
+.casing,
+.live {
+  stroke-dasharray: 1;
+  animation: draw var(--travel-time) cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.casing {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+
+.live {
+  stroke: var(--sun);
+  stroke-width: 4;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.packet,
+.ambient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--sun);
+}
+
+.packet {
+  animation: travel var(--travel-time) cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Ritmo calmo: o dado passa de um estágio ao outro e descansa. */
+.ambient {
+  background: var(--foam);
+  opacity: 0;
+  animation: circulate 6s ease-in-out infinite;
+}
+
+@keyframes circulate {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  25% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  26%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.node {
+  position: absolute;
+  top: calc(var(--y-wide) * 100%);
+  left: calc(var(--x-wide) * 100%);
+  display: grid;
+  justify-items: center;
+  width: 11rem;
+  margin: -40px 0 0 -5.5rem;
+  color: var(--ink);
+  text-align: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.node:active {
+  cursor: grabbing;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--foam);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.node[data-id="visit"] .tile {
+  border-radius: 40px 20px 20px 40px;
+}
+
+.node[data-status="running"] .tile {
+  background: var(--sun);
+  animation: working var(--step-time) ease-in-out;
+}
+
+@keyframes working {
+  30% {
+    transform: rotate(-7deg) scale(1.08);
+  }
+  65% {
+    transform: rotate(5deg);
+  }
+}
+
+.node[data-status="done"] .tile {
+  background: var(--sun);
+}
+
+a.node:hover .tile,
+a.node:focus-visible .tile {
+  background: var(--cliff);
+  color: var(--foam);
+}
+
+.label,
+.output:not(:empty) {
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.label {
+  margin-top: 0.75rem;
+  background: var(--foam);
+  font-weight: 700;
+}
+
+.output {
+  min-height: 1.4rem;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.output:not(:empty) {
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--foam);
+}
+
+@container (max-width: 819px) {
+  .canvas {
+    position: relative;
+    inset: auto;
+    height: 42rem;
+  }
+
+  .node {
+    top: calc(var(--y-narrow) * 100%);
+    left: calc(var(--x-narrow) * 100%);
+    width: 6rem;
+    margin: -34px 0 0 -3rem;
+    font-size: 0.82rem;
+  }
+
+  .node:is([data-id="visit"], [data-id="pedro"], [data-id="choice"]) {
+    width: 9rem;
+    margin-left: -4.5rem;
+  }
+
+  .tile {
+    width: 68px;
+    height: 68px;
+  }
+
+  .label {
+    padding-inline: 0.35rem;
+  }
+
+  .output {
+    font-size: 0.72rem;
+  }
+}

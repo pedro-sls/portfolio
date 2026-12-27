@@ -1,0 +1,109 @@
+.atlas {
+  --rule: #1b223033;
+  background: #faf6ec;
+  color: var(--ink);
+}
+
+.path {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.path button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.path [aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #faf6ec;
+  color: var(--ink);
+  transition: transform 250ms;
+}
+
+.path [data-passed="true"] .dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.path [aria-pressed="true"] .dot {
+  transform: scale(1.18);
+}
+
+.panel {
+  min-height: 18rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--ink);
+}
+
+.panel ul {
+  margin-top: 1rem;
+}
+
+.panel a {
+  display: block;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.3em;
+}
+
+.panel a:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 960px) {
+  .path {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+  }
+
+  /* Trilho e trecho percorrido ligam o centro do primeiro ao último ponto. */
+  .path::before,
+  .path::after {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    left: 1.375rem;
+    width: calc((100% - 3rem) * 0.8 + 0.6rem);
+    height: 4px;
+    background: var(--rule);
+  }
+
+  .path::after {
+    background: var(--accent);
+    transform: scaleX(var(--travelled));
+    transform-origin: left;
+    transition: transform 500ms ease;
+  }
+
+  .path button {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+}

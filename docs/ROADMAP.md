@@ -2,27 +2,27 @@
 
 ## Fase 1: Fundação
 
-- Criar repositório público.
+- Criar repositório público (concluído).
 - Definir branches principais.
-- Adicionar documentação de governança.
-- Criar base Next.js com TypeScript, Tailwind e ESLint.
+- Adicionar documentação de governança (concluído).
+- Criar base Next.js com TypeScript, Tailwind e ESLint (concluído).
 
 ## Fase 2: Primeira versão visual
 
-- Criar layout base.
-- Implementar hero com links sociais.
-- Implementar seção sobre mim.
-- Implementar stack principal.
-- Implementar projetos em destaque.
-- Implementar contato.
+- Criar layout base (concluído).
+- Implementar hero (concluído).
+- Implementar seção sobre mim (concluído).
+- Implementar stack principal (concluído).
+- Implementar projetos em destaque (concluído).
+- Implementar contato com links sociais (concluído).
 
 ## Fase 3: Qualidade e publicação
 
-- Revisar responsividade.
-- Ajustar SEO e metadados.
-- Adicionar Open Graph image.
+- Revisar responsividade (concluído).
+- Ajustar SEO e metadados (concluído).
+- Adicionar Open Graph image (concluído).
 - Configurar deploy na Vercel.
-- Adicionar README com instruções de desenvolvimento.
+- Adicionar README com instruções de desenvolvimento (concluído).
 
 ## Fase 4: Evolução
 

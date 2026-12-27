@@ -1,31 +1,31 @@
-# Portfolio
+# Portfólio
 
-Portfolio pessoal de Pedro Sales, desenvolvido para apresentar trajetoria,
-stack, projetos e formas de contato com uma base tecnica bem organizada.
+Portfólio pessoal de Pedro Sales: uma página, em português e inglês, que se
+apresenta como um fluxo de automação sobre uma paisagem de João Pessoa. O céu
+segue a hora local, um fio liga as seções conforme a rolagem e cada projeto tem
+uma demonstração que dá para usar.
 
-## Objetivo
+## Stack
 
-Construir um site de portfolio profissional, responsivo e facil de evoluir,
-usando boas praticas de Engenharia de Software desde o inicio do projeto.
+- Next.js 16 com App Router e React 19.
+- TypeScript estrito.
+- CSS Modules na página e Tailwind CSS no painel privado.
+- lucide-react para ícones.
+- Vitest para a lógica pura.
+- Deploy na Vercel.
 
-## Stack planejada
-
-- Framework: Next.js com App Router.
-- Linguagem: TypeScript.
-- Estilizacao: Tailwind CSS.
-- Icones: lucide-react.
-- Animacoes: framer-motion, quando agregar valor a experiencia.
-- Deploy: Vercel.
+Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e na
+[decisão de identidade visual](docs/DECISIONS/0002-visual-identity.md).
 
 ## Desenvolvimento local
 
-Instale as dependencias:
+Instale as dependências:
 
 ```bash
 npm install
 ```
 
-Copie o exemplo de ambiente se quiser validar metadados com uma URL propria:
+Copie o exemplo de ambiente se quiser validar metadados com uma URL própria:
 
 ```bash
 cp .env.example .env.local
@@ -41,34 +41,35 @@ Valide o projeto antes de abrir Pull Request:
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
 ## Fluxo de branches
 
-- `main`: versao estavel e pronta para producao.
-- `develop`: integracao das proximas entregas.
+- `main`: versão estável e pronta para produção.
+- `develop`: integração das próximas entregas.
 - `feature/*`: desenvolvimento de novas funcionalidades.
-- `fix/*`: correcoes pontuais.
-- `hotfix/*`: correcoes urgentes a partir de producao.
+- `fix/*`: correções pontuais.
+- `hotfix/*`: correções urgentes a partir de produção.
 
-Toda mudanca relevante deve sair de uma branch de trabalho e passar por Pull
+Toda mudança relevante deve sair de uma branch de trabalho e passar por Pull
 Request antes de entrar em `develop` ou `main`.
 
-## Padrao de commits
+## Padrão de commits
 
 O projeto segue Conventional Commits:
 
 ```txt
 feat: adiciona nova funcionalidade
 fix: corrige comportamento existente
-docs: altera documentacao
-style: altera formatacao/estilo sem mudar comportamento
+docs: altera documentação
+style: altera formatação/estilo sem mudar comportamento
 refactor: melhora estrutura sem alterar comportamento
 test: adiciona ou ajusta testes
-chore: tarefas de manutencao
-ci: altera pipelines e automacoes
-build: altera build, dependencias ou empacotamento
+chore: tarefas de manutenção
+ci: altera pipelines e automações
+build: altera build, dependências ou empacotamento
 ```
 
 Exemplo:
@@ -76,16 +77,6 @@ Exemplo:
 ```txt
 feat: add hero section
 ```
-
-## Primeiras entregas
-
-1. Definir documentacao e governanca do projeto.
-2. Criar base Next.js com TypeScript, Tailwind e ESLint.
-3. Implementar layout base e identidade visual.
-4. Adicionar conteudo bilingue com deteccao automatica de idioma.
-5. Configurar SEO, Open Graph, robots.txt e sitemap.
-6. Criar secao de projetos em destaque.
-7. Configurar deploy e validacoes de qualidade.
 
 ## Links
 

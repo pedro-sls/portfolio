@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
+/* Cores de João Pessoa: ver docs/DECISIONS/0002-visual-identity.md */
 :root {
-  --background: #111111;
-  --foreground: #f6f1e8;
+  --ink: #10264a;
+  --ink-deep: #0a1a35;
+  --sea: #00707a;
+  --sea-deep: #005862;
+  --cliff: #c4432b;
+  --cliff-deep: #9c3122;
+  --cliff-shade: #7c251d;
+  --sun: #ffc233;
+  --foam: #f3faf8;
+  --sand: #ffd98a;
+  --sky-day: #86d0ee;
+  --sea-tint: #d6efec; /* destaque ao passar o ponteiro em fundo claro */
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-y: clamp(5rem, 12vh, 8rem);
+  --display: var(--font-anybody), sans-serif;
+
+  --background: var(--ink);
+  --foreground: var(--foam);
 }
 
 @theme inline {
@@ -12,6 +30,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -19,20 +42,45 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-html {
-  background: var(--background);
-  scroll-behavior: smooth;
+[data-page] {
+  line-height: 1.6;
 }
 
-::selection {
-  background: #8fe3d0;
-  color: #111111;
+[data-page] :is(h1, h2, h3, blockquote) {
+  font-family: var(--display);
+  font-variation-settings: "wdth" 88, "wght" 720;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.software-grid {
-  background-color: #111111;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 42px 42px;
+[data-page] ::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+/* Anel duplo: visível sobre qualquer um dos campos de cor. */
+[data-page] :is(a, button, input):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--sun);
+}
+
+/* Nada se move fora da tela. */
+[data-inview="false"] *,
+[data-inview="false"] *::before {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-page] *,
+  [data-page] *::before,
+  [data-page] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

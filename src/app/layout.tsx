@@ -1,23 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
 import { getSiteName, getSiteUrl, siteConfig } from "@/data/site";
-import { getHtmlLang, getPreferredLocale } from "@/lib/locale";
+import { getHtmlLang } from "@/lib/i18n";
+import { getPreferredLocale } from "@/lib/locale";
+import { rootFontVariables } from "./fonts";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#111111",
+  colorScheme: "light",
+  themeColor: "#10264A",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,20 +39,11 @@ export async function generateMetadata(): Promise<Metadata> {
       description: metadata.description,
       locale: locale === "pt" ? "pt_BR" : "en_US",
       alternateLocale: locale === "pt" ? ["en_US"] : ["pt_BR"],
-      images: [
-        {
-          url: siteConfig.openGraphImage,
-          width: 1200,
-          height: 630,
-          alt: metadata.openGraphAlt,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: metadata.title,
       description: metadata.description,
-      images: [siteConfig.openGraphImage],
     },
     robots: {
       index: true,
@@ -87,7 +69,7 @@ export default async function RootLayout({
   return (
     <html
       lang={getHtmlLang(locale)}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${rootFontVariables} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

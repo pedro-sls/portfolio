@@ -1,37 +1,38 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+const clicksToOpen = 10;
+const resetDelay = 2500;
 
 type SecretAvatarProps = {
   alt: string;
   src: string;
 };
 
+/** Cliques seguidos abrem o painel; uma pausa zera a contagem. */
 export function SecretAvatar({ alt, src }: SecretAvatarProps) {
-  const [clickCount, setClickCount] = useState(0);
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const router = useRouter();
+  const clickCount = useRef(0);
+  const resetTimer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
   function handleClick() {
-    if (resetTimerRef.current) {
-      clearTimeout(resetTimerRef.current);
+    window.clearTimeout(resetTimer.current);
+    clickCount.current += 1;
+
+    if (clickCount.current >= clicksToOpen) {
+      clickCount.current = 0;
+      router.push("/vault");
+      return;
     }
 
-    setClickCount((currentCount) => {
-      const nextCount = currentCount + 1;
-
-      if (nextCount >= 10) {
-        window.location.assign("/vault");
-
-        return 0;
-      }
-
-      resetTimerRef.current = setTimeout(() => {
-        setClickCount(0);
-      }, 2500);
-
-      return nextCount;
-    });
+    resetTimer.current = window.setTimeout(() => {
+      clickCount.current = 0;
+    }, resetDelay);
   }
 
   return (
@@ -39,18 +40,15 @@ export function SecretAvatar({ alt, src }: SecretAvatarProps) {
       type="button"
       aria-label={alt}
       onClick={handleClick}
-      className="relative block aspect-square w-[min(20rem,calc(100vw-4rem))] overflow-hidden rounded-md border border-white/10 bg-[#202020] outline-none ring-[#8fe3d0] transition focus-visible:ring-2 sm:w-80"
+      className="relative block aspect-square w-[min(20rem,calc(100vw-4rem))] overflow-hidden rounded-full border-4 border-(--sun) bg-(--sea) transition sm:w-80"
     >
       <Image
         src={src}
         alt={alt}
         fill
-        sizes="(min-width: 768px) 320px, 256px"
-        priority
-        className="object-cover grayscale transition duration-300 hover:grayscale-0"
+        sizes="320px"
+        className="object-cover"
       />
-      <span className="sr-only">{clickCount}</span>
     </button>
   );
 }
-

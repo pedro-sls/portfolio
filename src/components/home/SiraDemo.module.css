@@ -1,0 +1,134 @@
+.sira {
+  --button-edge: var(--ink);
+  --button-fill: var(--cliff);
+  --button-ink: var(--foam);
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.head > p {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.lengths {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lengths span {
+  margin-right: 0.5rem;
+}
+
+.lengths button {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lengths [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--foam);
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+}
+
+.grid button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 6.5rem;
+  padding: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem 0.75rem 0.4rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 250ms;
+}
+
+.grid [data-state="free"]:hover {
+  background: var(--sea-tint);
+}
+
+.grid small {
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.grid [data-state="busy"] {
+  background: var(--ink);
+  color: var(--foam);
+}
+
+.grid [data-state="selected"],
+.grid [data-state="pending"] {
+  background: var(--sun);
+  transform: translateY(-6px);
+}
+
+.grid [data-state="selected"] {
+  border-style: dashed;
+}
+
+.grid [data-state="conflict"] {
+  background: var(--cliff-deep);
+  color: var(--foam);
+}
+
+.grid [data-state="approved"] {
+  background: var(--sea);
+  color: var(--foam);
+  transform: translateY(-10px);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6rem;
+  margin-top: 1.25rem;
+}
+
+.foot > p {
+  flex: 1 1 16rem;
+  font-weight: 500;
+}
+
+.foot > div {
+  display: flex;
+  gap: 0.6rem;
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(10, 1fr);
+  }
+
+  .grid button {
+    height: 9rem;
+  }
+}

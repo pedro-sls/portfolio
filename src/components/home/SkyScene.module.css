@@ -1,0 +1,262 @@
+.scene {
+  --horizon: 68%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--horizon);
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.sky[data-active="true"] {
+  opacity: 1;
+}
+
+.sky path:nth-child(1) {
+  fill: var(--band-1);
+}
+.sky path:nth-child(2) {
+  fill: var(--band-2);
+}
+.sky path:nth-child(3) {
+  fill: var(--band-3);
+}
+
+.sky[data-sky="dawn"] {
+  --band-1: #ff9e7a;
+  --band-2: #ffc28a;
+  --band-3: #ffe0a3;
+}
+.sky[data-sky="day"] {
+  --band-1: #4fb8e8;
+  --band-2: var(--sky-day);
+  --band-3: #c3e8f2;
+}
+.sky[data-sky="dusk"] {
+  --band-1: #5b2a6e;
+  --band-2: #b93a5c;
+  --band-3: #ff8b4a;
+}
+.sky[data-sky="night"] {
+  --band-1: #0f1b45;
+  --band-2: #1b2c66;
+  --band-3: #2c4488;
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 45%;
+  opacity: var(--stars, 0);
+  transition: opacity 600ms ease;
+}
+
+.stars span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--foam);
+  rotate: 45deg;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.stars span:nth-child(3n) {
+  animation-delay: -1.2s;
+}
+.stars span:nth-child(3n + 1) {
+  animation-delay: -2.1s;
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+}
+
+/* As nuvens ficam do lado oposto ao texto. */
+.clouds span {
+  position: absolute;
+  top: 9%;
+  left: 52%;
+  width: 11rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--cloud);
+  animation: drift 34s ease-in-out infinite alternate;
+}
+
+.clouds span::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 2.5rem;
+  width: 4.5rem;
+  height: 4rem;
+  border-radius: 999px;
+  background: inherit;
+}
+
+.clouds span:nth-child(2) {
+  top: 44%;
+  left: 68%;
+  animation-duration: 46s;
+  animation-direction: alternate-reverse;
+  scale: 0.65;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6vw);
+  }
+  to {
+    transform: translateX(14vw);
+  }
+}
+
+/* O arco fica longe da coluna de texto. */
+.orbit {
+  position: absolute;
+  top: 9%;
+  right: 6%;
+  bottom: calc(100% - var(--horizon));
+  left: 46%;
+  container-type: size;
+}
+
+.body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(4.5rem, 9vw, 8.5rem);
+  fill: var(--sun);
+  transform: translate(
+    calc(var(--progress) * 100cqw - 50%),
+    calc(var(--altitude) * -100cqh + 40%)
+  );
+  transition: transform 700ms cubic-bezier(0.3, 0.8, 0.3, 1);
+  animation: appear 900ms ease both;
+}
+
+.body[data-kind="moon"] {
+  width: clamp(3.5rem, 6vw, 5.5rem);
+  fill: var(--foam);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.sea {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  background: var(--sea-now);
+}
+
+.far,
+.middle,
+.near {
+  --wave-fill: var(--sea-now);
+}
+
+.far {
+  top: -0.6rem;
+  height: 1rem;
+  --wave-period: 26s;
+}
+
+.middle {
+  top: 28%;
+  --wave-fill: var(--swell);
+  --wave-period: 19s;
+  --wave-direction: reverse;
+}
+
+.near {
+  top: 62%;
+  bottom: 0;
+  height: auto;
+  --wave-fill: var(--swell-deep);
+  --wave-period: 13s;
+}
+
+.jangada {
+  /* Trecho livre do mar, entre "Conhecer Pedro" e a falésia. */
+  --sail-from: -3vw;
+  --sail-to: 5vw;
+  position: absolute;
+  top: 40%;
+  left: 46%;
+  width: clamp(3rem, 5vw, 4.5rem);
+  overflow: visible;
+  animation: sail 48s ease-in-out infinite alternate;
+}
+
+@keyframes sail {
+  from {
+    transform: translateX(var(--sail-from)) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(0) rotate(3deg);
+  }
+  to {
+    transform: translateX(var(--sail-to)) rotate(-2deg);
+  }
+}
+
+.sail {
+  fill: var(--foam);
+}
+.stripe {
+  fill: var(--cliff);
+}
+.mast {
+  stroke: var(--ink-deep);
+  stroke-width: 3;
+}
+.raft {
+  fill: var(--ink-deep);
+}
+
+@container (max-width: 819px) {
+  .scene {
+    --horizon: calc(100% - 11rem);
+  }
+
+  .orbit {
+    top: calc(var(--horizon) - 4rem);
+    right: 10%;
+    left: 10%;
+  }
+
+  .body {
+    width: 4rem;
+  }
+
+  .body[data-kind="moon"] {
+    width: 3rem;
+  }
+
+  /* No horizonte e à esquerda, acima do facho do farol. */
+  .jangada {
+    --sail-from: -4vw;
+    --sail-to: 8vw;
+    top: auto;
+    bottom: calc(100% - 0.5rem);
+    left: 8%;
+  }
+
+  /* Sem coluna livre no celular: as nuvens dariam ruído atrás do texto. */
+  .clouds {
+    display: none;
+  }
+}

@@ -1,0 +1,97 @@
+.saldo {
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.value {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-variation-settings: "wdth" 80, "wght" 760;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.value[data-empty="true"] {
+  color: var(--cliff-deep);
+}
+
+.summary {
+  min-height: 3.2em;
+}
+
+.bar {
+  display: flex;
+  height: 2rem;
+  margin: 1rem 0 0.75rem;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 0.6rem;
+}
+
+.bar span {
+  width: var(--share);
+  transition: width 300ms ease-out;
+}
+
+.bar [data-share="spent"],
+.key [data-share="spent"]::before {
+  background: var(--ink);
+}
+
+.bar [data-share="bills"],
+.key [data-share="bills"]::before {
+  background: var(--sun);
+}
+
+.bar [data-share="free"],
+.key [data-share="free"]::before {
+  background: var(--sea);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.45rem;
+  border-radius: 0.2rem;
+}
+
+.controls {
+  display: grid;
+  gap: 1.1rem 2.5rem;
+  margin-top: 2rem;
+}
+
+.controls label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.controls label span {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls input {
+  width: 100%;
+  height: 1.75rem;
+  accent-color: var(--sea);
+  cursor: pointer;
+}
+
+@media (min-width: 960px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}

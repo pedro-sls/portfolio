@@ -1,0 +1,14 @@
+/* Moldura das demonstrações: chapada, com sombra dura de cartaz. */
+.demo {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 3px solid var(--ink-deep);
+  border-radius: 1.25rem;
+  box-shadow: 10px 10px 0 var(--ink-deep);
+}
+
+@media (max-width: 639px) {
+  .demo {
+    box-shadow: 6px 6px 0 var(--ink-deep);
+  }
+}

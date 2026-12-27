@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   Check,
@@ -21,6 +22,7 @@ type RepositoriesResponse = {
 };
 
 export function VaultDashboard() {
+  const router = useRouter();
   const [repositories, setRepositories] = useState<PortfolioProject[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [query, setQuery] = useState("");
@@ -158,7 +160,9 @@ export function VaultDashboard() {
 
   async function logout() {
     await fetch("/api/vault/logout", { method: "POST" });
-    window.location.assign("/");
+    router.push("/");
+    // Descarta o painel guardado no navegador, que exigia a sessão encerrada.
+    router.refresh();
   }
 
   return (

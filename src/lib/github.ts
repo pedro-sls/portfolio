@@ -3,6 +3,8 @@ import type { PortfolioProject, ProjectSource } from "@/types/project";
 
 const githubApiUrl = "https://api.github.com";
 const userAgent = "pedro-sales-portfolio";
+const lastPushCacheSeconds = 1800;
+const lastPushTimeoutMs = 2000;
 
 type GitHubRepositoryResponse = {
   id: number;
@@ -32,7 +34,10 @@ type GitHubIssueSearchResponse = {
 type GitHubFetchOptions = {
   cache?: RequestCache;
   revalidate?: number;
+  timeoutMs?: number;
 };
+
+export type LastPush = { name: string; url: string; pushedAt: string }; // ISO 8601
 
 function getGitHubHeaders() {
   const headers: Record<string, string> = {
@@ -63,6 +68,9 @@ async function requestGitHub<T>(
       typeof options.revalidate === "number"
         ? { revalidate: options.revalidate }
         : undefined,
+    signal: options.timeoutMs
+      ? AbortSignal.timeout(options.timeoutMs)
+      : undefined,
   });
 
   if (!response.ok) {
@@ -195,4 +203,38 @@ export async function listPortfolioRepositories(username: string) {
 
     return bTime - aTime;
   });
+}
+
+function toLastPush(payload: unknown): LastPush | null {
+  const repository: unknown = Array.isArray(payload) ? payload[0] : null;
+  if (typeof repository !== "object" || repository === null) return null;
+
+  const { name, html_url, pushed_at } = repository as Record<string, unknown>;
+
+  if (
+    typeof name !== "string" ||
+    typeof html_url !== "string" ||
+    !html_url.startsWith("https://github.com/") ||
+    typeof pushed_at !== "string" ||
+    Number.isNaN(Date.parse(pushed_at))
+  ) {
+    return null;
+  }
+
+  return { name, url: html_url, pushedAt: pushed_at };
+}
+
+export async function getLastPush(username: string): Promise<LastPush | null> {
+  try {
+    const payload = await requestGitHub<unknown>(
+      `/users/${encodeURIComponent(username)}/repos?sort=pushed&per_page=1`,
+      { revalidate: lastPushCacheSeconds, timeoutMs: lastPushTimeoutMs },
+    );
+
+    return toLastPush(payload);
+  } catch (error) {
+    // A frase é opcional na página: sem resposta confiável, ela é omitida.
+    console.warn("Could not read the last push from GitHub.", error);
+    return null;
+  }
 }

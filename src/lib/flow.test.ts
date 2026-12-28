@@ -43,7 +43,7 @@ describe("getEdgePath", () => {
 
   it("na disposição larga liga a lateral direita à esquerda", () => {
     expect(getEdgePath(wide.visit, wide.pedro, size, "wide")).toBe(
-      "M150 390 C225 390 225 390 300 390",
+      "M150 360 C225 360 225 360 300 360",
     );
   });
 

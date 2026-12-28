@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCelestialBody, getDayMoment, getLocalHour } from "./day";
+import { getCelestialBody, getClockHour, getDayMoment, getLocalHour } from "./day";
 
 const justBefore = (hour: number) => hour - 1 / 60;
 
@@ -14,6 +14,12 @@ describe("getLocalHour", () => {
 
   it("devolve 0, e não 24, na meia-noite local", () => {
     expect(getLocalHour(new Date("2026-03-11T03:00:00Z"))).toBe(0);
+  });
+});
+
+describe("getClockHour", () => {
+  it("usa o relógio do aparelho, com minutos", () => {
+    expect(getClockHour(new Date(2026, 2, 10, 15, 30))).toBe(15.5);
   });
 });
 

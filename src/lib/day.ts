@@ -34,6 +34,11 @@ export function getLocalHour(now: Date = new Date()): number {
   return read("hour") + read("minute") / 60;
 }
 
+/** Hora decimal do relógio de quem visita, de 0 até menos de 24. */
+export function getClockHour(now: Date): number {
+  return now.getHours() + now.getMinutes() / 60;
+}
+
 export function getDayMoment(hour: number): DayMoment {
   if (hour < dawnStart || hour >= nightStart) return "night";
   if (hour < dayStart) return "dawn";

@@ -4,11 +4,9 @@
   left: var(--gutter);
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0 1rem;
-  width: min(21rem, 100% - 2 * var(--gutter));
+  align-items: center;
+  gap: 0 1.5rem;
+  max-width: calc(100% - 2 * var(--gutter));
   padding: 0.65rem 1rem 0.35rem;
   border: 3px solid var(--ink);
   border-radius: 1rem;
@@ -16,6 +14,16 @@
   color: var(--ink);
   font-size: 0.9rem;
   pointer-events: auto;
+}
+
+.hour {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  width: 21rem;
+  max-width: 100%;
 }
 
 .control output {
@@ -28,4 +36,41 @@
   height: 1.75rem;
   accent-color: var(--cliff);
   cursor: pointer;
+}
+
+.swap {
+  width: 100%;
+  min-height: 2rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.swap:hover {
+  background: var(--ink);
+  color: var(--foam);
+}
+
+.source a {
+  display: inline-block;
+}
+
+.source {
+  margin: 0.2rem 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@container (max-width: 819px) {
+  .control {
+    flex-direction: column;
+    align-items: stretch;
+    width: 21rem;
+  }
+
+  .swap {
+    min-height: 2.75rem;
+  }
 }

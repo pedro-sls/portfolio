@@ -9,6 +9,7 @@
   --wire: var(--ink);
   --on-sky: var(--ink);
   --cloud: var(--foam);
+  --fall-opacity: 0.75;
   position: relative;
   min-height: max(100svh, 50rem);
   overflow: hidden;
@@ -54,6 +55,27 @@
   --beam: 0.28;
 }
 
+/* O farol acende quando a visibilidade cai. */
+.hero:is([data-weather="fog"], [data-weather="rain"], [data-weather="storm"]) {
+  --beam: 0.5;
+}
+
+.hero:is([data-moment="dusk"], [data-moment="night"]) {
+  --fall-opacity: 0.25;
+}
+
+.hero[data-weather]:not([data-weather="clear"], [data-weather="partly"]) {
+  --cloud: #e6eef1;
+}
+
+.hero[data-moment="dusk"][data-weather]:not([data-weather="clear"], [data-weather="partly"]) {
+  --cloud: #7d5270;
+}
+
+.hero[data-moment="night"][data-weather]:not([data-weather="clear"], [data-weather="partly"]) {
+  --cloud: #3d4b70;
+}
+
 .copy {
   position: relative;
   z-index: 2;
@@ -95,7 +117,7 @@
 @container (max-width: 819px) {
   .intro {
     position: relative;
-    padding-bottom: 17rem;
+    padding-bottom: 23rem;
   }
 
   .copy {

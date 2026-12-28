@@ -41,12 +41,14 @@ function useElementSize() {
   return { ref, size };
 }
 
-export function Flow({ copy, run }: { copy: Copy["hero"]["flow"]; run: FlowRun }) {
+type FlowProps = { copy: Copy["hero"]["flow"]; run: FlowRun; visit: string };
+
+export function Flow({ copy, run, visit }: FlowProps) {
   const { ref, size } = useElementSize();
   const layout = getFlowLayout(size.width);
   const { moved, getHandlers } = useNodeDrag(ref, flowPositions[layout]);
   const positionOf = (id: FlowNodeId) => moved[id] ?? flowPositions[layout][id];
-  const outputs = { ...copy.outputs, visit: run.visit };
+  const outputs = { ...copy.outputs, visit };
 
   const edges = flowEdges.map((edge) => ({
     ...edge,

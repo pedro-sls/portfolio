@@ -40,6 +40,14 @@ ondas em movimento lento e a falésia vermelha. A posição do sol segue a hora.
 visitante pode mudar a hora por um controle acessível, e a cena responde na
 hora. O fluxo continua sendo o protagonista.
 
+### Clima
+
+A cena mostra o tempo real de João Pessoa ou, a pedido, o de quem visita. Céu
+fechado troca as faixas por versões acinzentadas, claras de dia e escuras à
+noite para manter o contraste. Chuva, neve, neblina e raio usam formas chapadas.
+O raio aparece uma vez a cada 9 segundos e a tela não pisca. Com chuva, neblina
+ou trovoada, o farol acende.
+
 ### Movimento
 
 1. O título usa a fonte variável Anybody: a largura das letras se acomoda ao

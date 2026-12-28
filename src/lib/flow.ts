@@ -41,8 +41,8 @@ export const flowStages: readonly (readonly FlowNodeId[])[] = [
 /** Frações de 0 a 1 da área do fluxo. */
 export const flowPositions: Record<FlowLayout, Record<FlowNodeId, Point>> = {
   wide: {
-    visit: { x: 0.11, y: 0.78 },
-    pedro: { x: 0.34, y: 0.78 },
+    visit: { x: 0.11, y: 0.72 },
+    pedro: { x: 0.34, y: 0.72 },
     choice: { x: 0.6, y: 0.5 },
     projects: { x: 0.87, y: 0.13 },
     experience: { x: 0.87, y: 0.35 },

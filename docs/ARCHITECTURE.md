@@ -14,7 +14,10 @@ flowchart LR
   home --> github["lib/github (IO), só em LatestCode"]
   page --> home["components/home"]
   home --> data
-  home --> pure["lib pura: day, budget, reservation, flow, juggle, format, i18n, text"]
+  home -->|depois de abrir| weather["app/api/weather"]
+  weather --> meteo["lib/open-meteo (IO)"]
+  weather --> pure
+  home --> pure["lib pura: day, weather, visitor, budget, reservation, flow, juggle, format, i18n, text"]
   vault["app/vault e app/api"] --> private["lib/vault-auth e lib/featured-projects"]
   private --> github
 ```
@@ -40,6 +43,7 @@ src/
     opengraph-image.tsx       imagem de compartilhamento
     robots.ts, sitemap.ts
     vault/layout.tsx          fundo escuro e viewport próprios do painel
+    api/weather/              clima de João Pessoa e de quem visita
     vault/page.tsx, api/      painel privado
   assets/fonts/               Anybody estática (e licença OFL) para a imagem
   components/
@@ -53,7 +57,8 @@ src/
       SkyScene.tsx            céu, sol ou lua, mar e jangada
       Cliff.tsx               falésia, farol e coqueiros
       Waves.tsx               faixa de ondas reutilizável
-      HourControl.tsx         controle acessível da hora
+      HourControl.tsx         controle acessível da hora e troca de céu
+      use-weather.ts          busca o clima depois que a página abre
       Flow.tsx                mede a área e monta o fluxo
       FlowNode.tsx            um bloco: link ou botão
       FlowWires.tsx           ligações e pacotes de dados
@@ -84,6 +89,9 @@ src/
     i18n.ts                   Locale, códigos de idioma e leitura do cabeçalho
     locale.ts                 idioma da requisição (servidor)
     day.ts                    hora local, momento do dia, posição do sol e da lua
+    weather.ts                tipos de tempo e leitura do código WMO
+    visitor.ts                lugar aproximado, pelos cabeçalhos da Vercel
+    open-meteo.ts             cliente do Open-Meteo (servidor)
     budget.ts                 gasto diário
     reservation.ts            conflito e horário de funcionamento
     flow.ts                   grafo, posições e caminhos do fluxo e do fio
@@ -132,6 +140,30 @@ O servidor passa ao cliente somente `initialHour: number`. O momento e a posiç�
 são sempre derivados dela. `Hero` inicia o estado com esse valor e não lê o
 relógio ao hidratar, portanto o HTML inicial já tem o céu certo. O CSS escolhe
 as faixas por `data-moment`.
+
+### Clima: `src/app/api/weather/route.ts`
+
+```ts
+export type WeatherReport = {
+  local: Weather | null;
+  visitor: { city: string; weather: Weather; nearby: boolean } | null;
+};
+```
+
+A cena abre com João Pessoa e recebe o clima depois, sem atrasar a página. O
+botão troca para a hora do aparelho e o clima de quem visita; some quando a
+pessoa já está na Grande João Pessoa (`nearby`) ou quando não há localização.
+
+- A Vercel estima a cidade pela conexão (`x-vercel-ip-*`). A posição é
+  arredondada para uma casa decimal, cerca de 11 km, antes de ir ao Open-Meteo.
+  O portfólio não grava IP nem cidade. A resposta da rota é `private, no-store`;
+  só o clima de cada posição arredondada fica em cache, por 15 minutos.
+- Falha, demora acima de 3 segundos ou código desconhecido resultam em `null`, e
+  a cena fica como sem clima.
+- O Open-Meteo é gratuito para uso não comercial, sem anúncios nem assinatura, e
+  exige o crédito com link ao lado do dado. O limite conta por IP, e os da
+  Vercel são compartilhados, então recusas ocasionais são esperadas.
+- Localmente os cabeçalhos não existem: aparece só o clima de João Pessoa.
 
 ### Demonstrações: `src/lib/budget.ts` e `src/lib/reservation.ts`
 

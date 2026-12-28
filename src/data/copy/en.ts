@@ -9,7 +9,24 @@ export const en: Copy = {
     dragHint: "You can drag the blocks around.",
     hour: {
       label: "Time in João Pessoa",
+      labelNear: "Time near {city}",
       moments: { dawn: "dawn", day: "daytime", dusk: "dusk", night: "night" },
+    },
+    weather: {
+      kinds: {
+        clear: "clear skies",
+        partly: "partly cloudy",
+        cloudy: "cloudy",
+        fog: "foggy",
+        rain: "raining",
+        snow: "snowing",
+        storm: "stormy",
+      },
+      visit: "{visit}, {weather} near {city}",
+      bringMine: "Bring my sky here",
+      backToLocal: "Back to João Pessoa",
+      privacy: "Area estimated from your connection.",
+      source: "Weather data by Open-Meteo.com",
     },
     flow: {
       label: "Page flow",

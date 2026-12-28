@@ -8,6 +8,7 @@ import type {
 } from "@/data/portfolio";
 import type { DayMoment } from "@/lib/day";
 import type { FlowNodeId } from "@/lib/flow";
+import type { Weather } from "@/lib/weather";
 
 type Story = {
   name: string;
@@ -35,12 +36,29 @@ export const pt = {
     dragHint: "Pode arrastar os blocos.",
     hour: {
       label: "Hora em João Pessoa",
+      labelNear: "Hora perto de {city}",
       moments: {
         dawn: "amanhecer",
         day: "dia",
         dusk: "entardecer",
         night: "noite",
       } satisfies Record<DayMoment, string>,
+    },
+    weather: {
+      kinds: {
+        clear: "céu limpo",
+        partly: "poucas nuvens",
+        cloudy: "nublado",
+        fog: "com neblina",
+        rain: "chovendo",
+        snow: "nevando",
+        storm: "com trovoada",
+      } satisfies Record<Weather, string>,
+      visit: "{visit}, {weather} perto de {city}",
+      bringMine: "Trazer meu céu",
+      backToLocal: "Voltar para João Pessoa",
+      privacy: "Região estimada pela conexão.",
+      source: "Clima por Open-Meteo.com",
     },
     flow: {
       label: "Fluxo da página",

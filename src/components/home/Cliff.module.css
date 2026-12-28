@@ -82,6 +82,7 @@
 
 @container (max-width: 819px) {
   .cliff {
+    bottom: var(--beach);
     width: 76%;
   }
 }
